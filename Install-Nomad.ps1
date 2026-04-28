@@ -52,7 +52,7 @@ function Wait-ForDocker([int]$TimeoutSeconds = 300) {
 
 # --- Pre-flight --------------------------------------------------------
 
-$totalSteps = 7
+$totalSteps = 8
 Write-Host ""
 Write-Host "===================================================================" -ForegroundColor Green
 Write-Host "  Project N.O.M.A.D. — Windows Installer" -ForegroundColor Green
@@ -193,9 +193,18 @@ pause
 
 Write-Host "  Windows shortcuts created."
 
-# --- Step 7: Start containers -----------------------------------------
+# --- Step 7: Download welcome guide ------------------------------------
 
-Write-Step 7 $totalSteps "Starting Project N.O.M.A.D. containers..."
+Write-Step 7 $totalSteps "Downloading welcome guide..."
+
+$welcomeUrl = 'https://raw.githubusercontent.com/Stupidgoat2772/nomad-installer/main/Welcome.html'
+$welcomePath = "$NomadDir\Welcome.html"
+Invoke-WebRequest -Uri $welcomeUrl -OutFile $welcomePath -UseBasicParsing
+Write-Host "  Welcome guide saved to $welcomePath"
+
+# --- Step 8: Start containers -----------------------------------------
+
+Write-Step 8 $totalSteps "Starting Project N.O.M.A.D. containers..."
 Write-Host "  This may take several minutes on first run (pulling images)..." -ForegroundColor Yellow
 
 # Remove stale MySQL data if present (credential mismatch prevention)
@@ -223,6 +232,9 @@ Write-Host ""
 Write-Host "===================================================================" -ForegroundColor Green
 Write-Host "  Project N.O.M.A.D. installed successfully!" -ForegroundColor Green
 Write-Host "===================================================================" -ForegroundColor Green
+Write-Host ""
+Write-Host "  Opening welcome guide..." -ForegroundColor Cyan
+Start-Process $welcomePath
 Write-Host ""
 Write-Host "  Command Center:  http://localhost:8080"
 Write-Host "  Also available:  http://${localIP}:8080"

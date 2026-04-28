@@ -16,8 +16,10 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; irm 'https://raw.githubusercon
 2. Waits for Docker Engine to start
 3. Downloads the official N.O.M.A.D. Docker Compose stack
 4. Generates secure credentials
-5. Pulls all container images and starts the stack
-6. Creates a desktop shortcut to the Command Center
+5. Downloads a welcome/getting-started guide
+6. Pulls all container images and starts the stack
+7. Opens the welcome guide in your browser
+8. Creates a desktop shortcut to the Command Center
 
 ## Requirements
 

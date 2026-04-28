@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Project N.O.M.A.D.</title>
+<style>
+  :root { --green: #22c55e; --dark: #0f172a; --mid: #1e293b; --text: #e2e8f0; --muted: #94a3b8; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--dark); color: var(--text); line-height: 1.6; }
+  .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
+  h1 { font-size: 2rem; margin-bottom: 8px; }
+  h1 span { color: var(--green); }
+  .subtitle { color: var(--muted); font-size: 1.1rem; margin-bottom: 40px; }
+  h2 { font-size: 1.3rem; margin: 32px 0 12px; color: var(--green); }
+  .card { background: var(--mid); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+  .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); }
+  .step-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .step { background: var(--mid); border-radius: 12px; padding: 20px; }
+  .step-num { display: inline-block; background: var(--green); color: var(--dark); width: 28px; height: 28px; border-radius: 50%; text-align: center; font-weight: 700; line-height: 28px; margin-bottom: 8px; }
+  .step h4 { margin-bottom: 4px; }
+  .step p { color: var(--muted); font-size: 0.9rem; }
+  .open-btn { display: inline-block; background: var(--green); color: var(--dark); font-weight: 700; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-size: 1.1rem; margin: 24px 0; transition: opacity 0.2s; }
+  .open-btn:hover { opacity: 0.85; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .tool { background: var(--mid); border-radius: 10px; padding: 16px; }
+  .tool h4 { font-size: 0.95rem; margin-bottom: 4px; }
+  .tool p { color: var(--muted); font-size: 0.85rem; }
+  .tips { background: var(--mid); border-radius: 12px; padding: 24px; margin-top: 24px; }
+  .tips li { margin: 8px 0; padding-left: 4px; }
+  .tips li::marker { color: var(--green); }
+  .paths { background: var(--mid); border-radius: 12px; padding: 20px; margin-top: 20px; font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 0.9rem; }
+  .paths div { margin: 6px 0; }
+  .paths span { color: var(--muted); }
+  footer { text-align: center; color: var(--muted); margin-top: 48px; font-size: 0.85rem; }
+  footer a { color: var(--green); text-decoration: none; }
+  @media (max-width: 600px) { .step-grid, .tools { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>Welcome to <span>Project N.O.M.A.D.</span></h1>
+  <p class="subtitle">Your offline-first knowledge and education server is ready.</p>
+
+  <a href="http://localhost:8080" class="open-btn">Open Command Center</a>
+
+  <h2>First-Time Setup</h2>
+  <div class="step-grid">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Open the Command Center</h4>
+      <p>Click the green button above or go to <strong>http://localhost:8080</strong> in your browser.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Run the Easy Setup Wizard</h4>
+      <p>The wizard launches automatically on first visit. Pick the tools you want: AI chat, Wikipedia, maps, education, and more.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Choose Your Content</h4>
+      <p>Select content tiers (Essential, Standard, or Comprehensive) and map regions. Downloads happen in the background.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Start Using It</h4>
+      <p>Once downloads finish, everything works offline. No internet needed, no data sent anywhere.</p>
+    </div>
+  </div>
+
+  <h2>What's Inside</h2>
+  <div class="tools">
+    <div class="tool">
+      <h4>AI Assistant</h4>
+      <p>Local AI chat powered by Ollama. Ask questions, get help writing, brainstorm ideas. Upload documents to the Knowledge Base and the AI can reference them.</p>
+    </div>
+    <div class="tool">
+      <h4>Information Library</h4>
+      <p>Offline Wikipedia, medical references, survival guides, and ebooks via Kiwix. Millions of articles, fully searchable.</p>
+    </div>
+    <div class="tool">
+      <h4>Education Platform</h4>
+      <p>Khan Academy courses via Kolibri. Math, science, reading, and more with progress tracking. Supports multiple user accounts.</p>
+    </div>
+    <div class="tool">
+      <h4>Offline Maps</h4>
+      <p>Download map regions for offline use. Search locations, navigate, and plan routes without internet.</p>
+    </div>
+    <div class="tool">
+      <h4>Data Tools</h4>
+      <p>CyberChef for encryption, encoding, hashing, and data analysis. A Swiss Army knife for working with data.</p>
+    </div>
+    <div class="tool">
+      <h4>Notes</h4>
+      <p>FlatNotes for markdown-based note-taking. Runs locally, syncs nowhere, always available.</p>
+    </div>
+  </div>
+
+  <h2>Managing Your Server</h2>
+  <div class="card">
+    <h3>Adding Content Later</h3>
+    <p>Go to <strong>Settings</strong> in the Command Center to install more apps, download additional Wikipedia packages, add map regions, or manage educational content. Everything is modular &mdash; install only what you need.</p>
+  </div>
+  <div class="card">
+    <h3>AI &amp; Knowledge Base</h3>
+    <p>Upload PDFs and documents to the <strong>Knowledge Base</strong> section. The AI will automatically reference them when answering your questions. Great for emergency plans, technical manuals, or research papers.</p>
+  </div>
+  <div class="card">
+    <h3>Keeping Updated</h3>
+    <p>While you have internet, go to <strong>Settings &rarr; Check for Updates</strong> to get the latest version. Content updates (Wikipedia, maps) are managed separately from software updates.</p>
+  </div>
+
+  <h2>Quick Reference</h2>
+  <div class="paths">
+    <div><span>Command Center:</span> http://localhost:8080</div>
+    <div><span>Container Logs:</span> http://localhost:9999</div>
+    <div><span>Install path:</span> C:\project-nomad</div>
+    <div><span>Start server:</span> C:\project-nomad\start_nomad.bat</div>
+    <div><span>Stop server:</span> C:\project-nomad\stop_nomad.bat</div>
+  </div>
+
+  <h2>Tips</h2>
+  <div class="tips">
+    <ul>
+      <li><strong>Before going offline:</strong> Update everything and download all the content you'll need. Test that it works while you still have internet.</li>
+      <li><strong>GPU acceleration:</strong> If you have an NVIDIA GPU, N.O.M.A.D. uses it automatically for AI. Responses will be 10-20x faster.</li>
+      <li><strong>Storage:</strong> Prioritize what you'll actually use. Check usage in Settings &rarr; System.</li>
+      <li><strong>Multiple users:</strong> Kolibri (Education) supports separate accounts for each person.</li>
+      <li><strong>Docker Desktop must be running</strong> for N.O.M.A.D. to work. It starts automatically with Windows by default.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>Project N.O.M.A.D. by <a href="https://crosstalksolutions.com">Crosstalk Solutions</a> &middot; <a href="https://github.com/Crosstalk-Solutions/project-nomad">GitHub</a> &middot; <a href="https://discord.com/invite/crosstalksolutions">Discord</a> &middot; <a href="https://roadmap.projectnomad.us">Roadmap</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
